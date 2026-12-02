@@ -4,14 +4,17 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class ConexaoBD(context: Context) : SQLiteOpenHelper(context, "bd_stockflow", null, 1) {
-    override fun onCreate(bd_stockflow: SQLiteDatabase?) {
-        bd_stockflow!!.execSQL("(create table tb_produto)" +
-                "pkidproduto integer not null autoincrement primary key" +
-                "nome_produto varchar(255) not null" +
-                "preco_produto double not null" +
-                "quantidade_produto integer")
+class ConexaoBD(contexto: Context) : SQLiteOpenHelper(
+    contexto, "bd_stock_flow", null, 1) {
+    override fun onCreate(bd_stock_flow: SQLiteDatabase?) {
+        bd_stock_flow!!.execSQL("create table tb_produtos(" +
+                "pkidproduto integer primary key autoincrement not null," +
+                "nome_produto varcahar(255) not null," +
+                "preco_produto double not null," +
+                "quantidade_produto integer not null)"
+        )
     }
+
 
     override fun onUpgrade(
         db: SQLiteDatabase?,
