@@ -29,6 +29,11 @@
             android:name=".controller.EstoqueActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.CadastroProdutoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Stockflow_furniture"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

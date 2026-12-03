@@ -30,6 +30,11 @@ class CadastroActivity : AppCompatActivity() {
             finish()
         }
 
+        this.binding.btnCadastrar.setOnClickListener {
+            startActivity(Intent(this, EstoqueActivity::class.java))
+            finish()
+        }
+
         this.binding.txtLimparCampos.setOnClickListener {
             this.limparCampos()
         }

@@ -9,12 +9,11 @@ class ConexaoBD(contexto: Context) : SQLiteOpenHelper(
     override fun onCreate(bd_stock_flow: SQLiteDatabase?) {
         bd_stock_flow!!.execSQL("create table tb_produtos(" +
                 "pkidproduto integer primary key autoincrement not null," +
-                "nome_produto varcahar(255) not null," +
-                "preco_produto double not null," +
-                "quantidade_produto integer not null)"
+                "nome varcahar(255) not null," +
+                "preco real not null," +
+                "quantidade integer not null)"
         )
     }
-
 
     override fun onUpgrade(
         db: SQLiteDatabase?,

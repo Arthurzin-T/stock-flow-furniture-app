@@ -1,0 +1,23 @@
+package br.com.stockflow_furniture.model.dao
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import br.com.stockflow_furniture.model.dto.Produto
+import br.com.stockflow_furniture.model.service.ConexaoBD
+
+class ProdutoDAO(contexto : Context) {
+    private var objConexaoBD : ConexaoBD = ConexaoBD(contexto)
+    private var bdStockFlow : SQLiteDatabase = this.objConexaoBD.writableDatabase
+
+    fun cadastrarProduto(objProduto: Produto)
+    {
+        val camposEValores : ContentValues = ContentValues()
+        camposEValores.put("nome", objProduto.nome)
+        camposEValores.put("preco", objProduto.preco)
+        camposEValores.put("quantidade", objProduto.quantidade)
+
+        this.bdStockFlow.insert("tb_produtos", null, camposEValores)
+
+    }
+}

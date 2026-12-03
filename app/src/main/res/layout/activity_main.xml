@@ -72,7 +72,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="30dp"
             android:layout_marginTop="16dp"
             app:boxStrokeColor="@color/laranja"
             app:boxCornerRadiusBottomStart="16dp"
@@ -97,7 +97,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="30dp"
             android:layout_marginTop="16dp"
             android:hint="Senha:"
             app:boxCornerRadiusBottomStart="16dp"
@@ -117,17 +117,16 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_logar"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="@null"
+            android:layout_height="wrap_content"
             style="@style/btn_stock_flow"
-            android:text="ENTRAR"
-            android:textSize="20sp"/>
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="30dp"
+            android:text="Entrar"
+            android:textStyle="bold"
+            android:textSize="24sp"/>
 
         <TextView
             android:id="@+id/txt_cadastrar_conta"

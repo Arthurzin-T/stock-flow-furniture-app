@@ -74,7 +74,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_cadastrar_produto"
         style="@style/btn_stock_flow"
         android:layout_width="match_parent"
@@ -82,6 +82,7 @@
         android:layout_marginHorizontal="16dp"
         android:layout_marginVertical="50dp"
         android:text="+ Novo Produto"
+        android:textSize="20sp"
         android:textColor="@color/white"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
