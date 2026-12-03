@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="40dp"
         android:layout_marginHorizontal="4dp"
-        android:text="Registrar Porduto"
+        android:text="Registrar Produto"
         android:textSize="30sp"
         android:textStyle="bold"
         android:textColor="@color/white"
@@ -55,9 +55,9 @@
         <TextView
             android:id="@+id/textView12"
             android:layout_width="match_parent"
-            android:layout_margin="20dp"
+            android:layout_margin="24dp"
             android:layout_height="wrap_content"
-            android:text="Não sei, tenho que ver oque ta escrito" />
+            android:text="Insira os seguintes cmapos para salvar um produto" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
@@ -106,7 +106,7 @@
             android:id="@+id/btn_slvar_produto"
             style="@style/btn_stock_flow"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:layout_margin="16dp"
             android:text="SALVAR"
             android:textSize="20sp"
