@@ -20,4 +20,31 @@ class ProdutoDAO(contexto : Context) {
         this.bdStockFlow.insert("tb_produtos", null, camposEValores)
 
     }
+
+    fun listarPordutos() : List<Produto>
+    {
+        val listaDeProdutos : MutableList<Produto> = ArrayList()
+
+        val campos = arrayOf("*")
+        // * no sql pega todos os campos de uma table, ou seja, SELECT * FROM tb_produto =  SELECT pkidproduto FROM tb_produto
+
+        val cursor = this.bdStockFlow.query(
+            "tb_produtos", campos, null, null, null, null, null)
+
+        while (cursor.moveToNext())
+        {
+            val objProduto = Produto()
+
+            objProduto.id = cursor.getInt(0)
+            objProduto.nome = cursor.getString(1)
+            objProduto.preco = cursor.getDouble(2)
+            objProduto.quantidade = cursor.getInt(3)
+
+            listaDeProdutos.add(objProduto)
+        }
+        cursor.close()
+
+        return listaDeProdutos
+    }
+
 }

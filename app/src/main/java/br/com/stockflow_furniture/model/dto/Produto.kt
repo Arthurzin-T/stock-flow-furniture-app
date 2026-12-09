@@ -1,7 +1,7 @@
 package br.com.stockflow_furniture.model.dto
 
 class Produto {
-    val id: Int = 0
+    var id: Int = 0
     var nome: String? = null
     var preco: Double = 0.0
     var quantidade: Int = 0

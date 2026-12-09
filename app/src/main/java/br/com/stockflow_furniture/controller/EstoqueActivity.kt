@@ -2,12 +2,15 @@ package br.com.stockflow_furniture.controller
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import br.com.stockflow_furniture.ProdutoListAdapter
 import br.com.stockflow_furniture.R
 import br.com.stockflow_furniture.databinding.ActivityEstoqueBinding
+import br.com.stockflow_furniture.model.dao.ProdutoDAO
 
 class EstoqueActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEstoqueBinding
@@ -24,7 +27,17 @@ class EstoqueActivity : AppCompatActivity() {
 
         this.binding.btnCadastrarProduto.setOnClickListener {
             startActivity(Intent(this, CadastroProdutoActivity::class.java))
-            finish()
         }
+
+        this.listarProdutos()
+    }
+
+    fun listarProdutos()
+    {
+        val objProdutoDAO = ProdutoDAO(this)
+
+        val adpater = ProdutoListAdapter(this, objProdutoDAO.listarPordutos())
+
+        this.binding.lstProdutos.adapter = adpater
     }
 }

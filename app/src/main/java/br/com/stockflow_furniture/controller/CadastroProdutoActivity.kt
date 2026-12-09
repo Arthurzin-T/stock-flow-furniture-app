@@ -1,5 +1,6 @@
 package br.com.stockflow_furniture.controller
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -32,6 +33,12 @@ class CadastroProdutoActivity : AppCompatActivity() {
             objProduto.quantidade = this.binding.edtQuantidadeProduto.text.toString().toInt()
 
             objProdutoDAO.cadastrarProduto(objProduto)
+
+            startActivity(Intent(this, EstoqueActivity::class.java))
+        }
+
+        this.binding.txtVoltarEstoque.setOnClickListener {
+            startActivity(Intent(this, EstoqueActivity::class.java))
         }
     }
 }

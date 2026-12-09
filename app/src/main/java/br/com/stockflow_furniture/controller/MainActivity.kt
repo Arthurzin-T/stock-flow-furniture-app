@@ -24,12 +24,10 @@ class MainActivity : AppCompatActivity() {
 
         this.binding.txtCadastrarConta.setOnClickListener {
             startActivity(Intent(this, CadastroActivity::class.java))
-            finish()
         }
 
         this.binding.btnLogar.setOnClickListener {
             startActivity(Intent(this, EstoqueActivity::class.java))
-            finish()
         }
 
     }
