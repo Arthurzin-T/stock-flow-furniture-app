@@ -1,6 +1,7 @@
 package br.com.stockflow_furniture.model.dto
 
-class Produto {
+
+class Produto : java.io.Serializable {
     var id: Int = 0
     var nome: String? = null
     var preco: Double = 0.0

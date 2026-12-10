@@ -47,4 +47,25 @@ class ProdutoDAO(contexto : Context) {
         return listaDeProdutos
     }
 
+    fun alterarProduto(objProduto: Produto)
+    {
+        val camposEValores : ContentValues = ContentValues()
+        camposEValores.put("nome", objProduto.nome)
+        camposEValores.put("preco", objProduto.preco)
+        camposEValores.put("quantidade", objProduto.quantidade)
+
+        this.bdStockFlow.update(
+            "tb_produtos",
+            camposEValores,
+            "pkidproduto = ?",
+            arrayOf(objProduto.id.toString())
+        )
+    }
+
+    fun excluirProduto(objProduto: Produto)
+    {
+        this.bdStockFlow.delete("tb_produtos", "pkidproduto = ?", arrayOf(objProduto.id.toString()))
+    }
+
+
 }
