@@ -12,7 +12,7 @@ class Produto : java.io.Serializable {
             ID: $id
             Nome: $nome
             Preço: $preco
-            Quantidade $quantidade
+            Quantidade: $quantidade
         """.trimIndent()
     }
 }

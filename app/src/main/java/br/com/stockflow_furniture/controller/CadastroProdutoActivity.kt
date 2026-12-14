@@ -39,8 +39,6 @@ class CadastroProdutoActivity : AppCompatActivity() {
             this.binding.btnSlvarProduto.setText("ALTERAR")
             this.binding.txtMudarCampos.setText("Altera os dados que deseja do produto")
 
-
-
         }
 
         this.binding.btnSlvarProduto.setOnClickListener {

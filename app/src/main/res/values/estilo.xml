@@ -7,6 +7,20 @@
         <item name="android:textAllCaps">false</item>
     </style>
 
+    <style name="btn_update" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_btn_upd</item>
+        <item name="android:textColor">@color/azul</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="btn_delete" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_btn_dlt</item>
+        <item name="android:textColor">@color/vermelho</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
     <style name="edt_stock_flow">
         <item name="android:background">@drawable/bg_plain_text</item>
     </style>

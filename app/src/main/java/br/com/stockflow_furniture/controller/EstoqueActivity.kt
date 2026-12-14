@@ -2,18 +2,16 @@ package br.com.stockflow_furniture.controller
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.ContextMenu
 import android.view.MenuItem
-import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import br.com.stockflow_furniture.ProdutoListAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import br.com.stockflow_furniture.CustomAdapter
 import br.com.stockflow_furniture.R
 import br.com.stockflow_furniture.databinding.ActivityEstoqueBinding
 import br.com.stockflow_furniture.model.dao.ProdutoDAO
@@ -23,6 +21,7 @@ class EstoqueActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEstoqueBinding
     private lateinit var objProdutoDAO: ProdutoDAO
     private lateinit var lista : MutableList<Produto>
+    private lateinit var listProdutoAdapter : CustomAdapter
     private lateinit var alterar : MenuItem
     private lateinit var excluir : MenuItem
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +42,6 @@ class EstoqueActivity : AppCompatActivity() {
 
         this.listarProdutos()
 
-        registerForContextMenu(this.binding.lstProdutos)
     }
 
     fun listarProdutos()
@@ -51,52 +49,81 @@ class EstoqueActivity : AppCompatActivity() {
         this.objProdutoDAO = ProdutoDAO(this)
         this.lista = objProdutoDAO.listarPordutos().toMutableList()
 
-        val adpater = ProdutoListAdapter(this, lista)
+        listProdutoAdapter = CustomAdapter(
+            this.lista,
+            onAlterarClick = { produto, _ ->
+                val i = Intent(this, CadastroProdutoActivity::class.java)
+                i.putExtra("produtoAAlterar", produto)
+                startActivity(i)
+            },
+            onExcluirClick = { produto, position ->
+                AlertDialog.Builder(this)
+                    .setTitle("Atenção")
+                    .setMessage("Tem certeza que deseja escluir este produto?\n" + """
+                        Nome: ${produto.nome}
+                        Preço: ${produto.preco}
+                        Quantidade: ${produto.quantidade}
+                    """.trimIndent())
+                    .setPositiveButton("Sim", {_, _ ->
+                        this.listProdutoAdapter.removerItem(position)
+                        this.objProdutoDAO.excluirProduto(produto)
+                        Toast.makeText(this, "Produto excluido com sucesso", Toast.LENGTH_SHORT).show()
+                    })
+                    .setNegativeButton("Não", null)
+                    .create()
+                    .show()
+            }
+        )
 
-        this.binding.lstProdutos.adapter = adpater
+        val recyclerView: RecyclerView = this.binding.lstProdutos
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = listProdutoAdapter
+
+        //val adpater = ProdutoListAdapter(this, lista)
+        //this.binding.lstProdutos.adapter = adpater
     }
 
-    override fun onCreateContextMenu(
-        menu: ContextMenu?,
-        v: View?,
-        menuInfo: ContextMenu.ContextMenuInfo?
-    )
-    {
-        menuInflater.inflate(R.menu.menu_contexto, menu)
-
-        this.alterar = menu!!.findItem(R.id.itm_alterar)
-        this.excluir = menu.findItem(R.id.itm_excluir)
-
-        this.alterar.setOnMenuItemClickListener {   menuItem ->
-            val produtoDaTela = menuItem.menuInfo as AdapterView.AdapterContextMenuInfo
-            val objProdutoAAlterar = this.lista[produtoDaTela.position]
-
-            val i = Intent(this, CadastroProdutoActivity::class.java)
-            i.putExtra("produtoAAlterar", objProdutoAAlterar)
-            startActivity(i)
-
-            true
-        }
-
-        this.excluir.setOnMenuItemClickListener { menuItem ->
-            val produtoDaTela = menuItem.menuInfo as AdapterView.AdapterContextMenuInfo
-            val objProdutoAExcluir = this.lista[produtoDaTela.position]
-
-            AlertDialog.Builder(this)
-                .setIcon(R.drawable.produto_icon)
-                .setTitle("ATENÇÃO!!!")
-                .setMessage("Tem certeza que desseja excluir esse produto? $objProdutoAExcluir")
-                .setNegativeButton("Não", null)
-                .setPositiveButton("Sim", {_, _ ->
-                    this.objProdutoDAO.excluirProduto(objProdutoAExcluir)
-                    this.lista.remove(objProdutoAExcluir)
-                    this.binding.lstProdutos.invalidateViews()
-                    Toast.makeText(this, "Produto excluido com sucesso", Toast.LENGTH_SHORT).show()
-                })
-                .create()
-                .show()
-
-            true
-        }
-    }
+//    override fun onCreateContextMenu(
+//        menu: ContextMenu?,
+//        v: View?,
+//        menuInfo: ContextMenu.ContextMenuInfo?
+//    )
+//    {
+//        menuInflater.inflate(R.menu.menu_contexto, menu)
+//
+//        this.alterar = menu!!.findItem(R.id.itm_alterar)
+//        this.excluir = menu.findItem(R.id.itm_excluir)
+//
+//        this.alterar.setOnMenuItemClickListener {   menuItem ->
+//            val produtoDaTela = menuItem.menuInfo as AdapterView.AdapterContextMenuInfo
+//            val objProdutoAAlterar = this.lista[produtoDaTela.position]
+//
+//            val i = Intent(this, CadastroProdutoActivity::class.java)
+//            i.putExtra("produtoAAlterar", objProdutoAAlterar)
+//            startActivity(i)
+//
+//            true
+//        }
+//
+//        this.excluir.setOnMenuItemClickListener { menuItem ->
+//            val produtoDaTela = menuItem.menuInfo as AdapterView.AdapterContextMenuInfo
+//            val objProdutoAExcluir = this.lista[produtoDaTela.position]
+//
+//            AlertDialog.Builder(this)
+//                .setIcon(R.drawable.produto_icon)
+//                .setTitle("ATENÇÃO!!!")
+//                .setMessage("Tem certeza que desseja excluir esse produto? $objProdutoAExcluir")
+//                .setNegativeButton("Não", null)
+//                .setPositiveButton("Sim", {_, _ ->
+//                    this.objProdutoDAO.excluirProduto(objProdutoAExcluir)
+//                    this.lista.remove(objProdutoAExcluir)
+//                    this.binding.lstProdutos.invalidateViews()
+//                    Toast.makeText(this, "Produto excluido com sucesso", Toast.LENGTH_SHORT).show()
+//                })
+//                .create()
+//                .show()
+//
+//            true
+//        }
+//    }
 }
