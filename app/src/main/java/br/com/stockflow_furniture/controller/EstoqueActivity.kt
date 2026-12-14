@@ -3,6 +3,7 @@ package br.com.stockflow_furniture.controller
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -16,6 +17,8 @@ import br.com.stockflow_furniture.R
 import br.com.stockflow_furniture.databinding.ActivityEstoqueBinding
 import br.com.stockflow_furniture.model.dao.ProdutoDAO
 import br.com.stockflow_furniture.model.dto.Produto
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class EstoqueActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEstoqueBinding
@@ -57,21 +60,26 @@ class EstoqueActivity : AppCompatActivity() {
                 startActivity(i)
             },
             onExcluirClick = { produto, position ->
-                AlertDialog.Builder(this)
-                    .setTitle("Atenção")
-                    .setMessage("Tem certeza que deseja escluir este produto?\n" + """
-                        Nome: ${produto.nome}
-                        Preço: ${produto.preco}
-                        Quantidade: ${produto.quantidade}
-                    """.trimIndent())
-                    .setPositiveButton("Sim", {_, _ ->
+//                AlertDialog.Builder(this)
+//                    .setTitle("Atenção")
+//                    .setMessage("Tem certeza que deseja escluir este produto?\n" + """
+//                        Nome: ${produto.nome}
+//                        Preço: ${produto.preco}
+//                        Quantidade: ${produto.quantidade}
+//                    """.trimIndent())
+//                    .setPositiveButton("Sim", {_, _ ->
+//                        this.listProdutoAdapter.removerItem(position)
+//                        this.objProdutoDAO.excluirProduto(produto)
+//                        Toast.makeText(this, "Produto excluido com sucesso", Toast.LENGTH_SHORT).show()
+//                    })
+//                    .setNegativeButton("Não", null)
+//                    .create()
+//                    .show()
+                    showDeleteProductDialog(produto) {
                         this.listProdutoAdapter.removerItem(position)
                         this.objProdutoDAO.excluirProduto(produto)
                         Toast.makeText(this, "Produto excluido com sucesso", Toast.LENGTH_SHORT).show()
-                    })
-                    .setNegativeButton("Não", null)
-                    .create()
-                    .show()
+                    }
             }
         )
 
@@ -81,6 +89,36 @@ class EstoqueActivity : AppCompatActivity() {
 
         //val adpater = ProdutoListAdapter(this, lista)
         //this.binding.lstProdutos.adapter = adpater
+    }
+
+    fun showDeleteProductDialog(produto: Produto, onConfirmDelete: (Produto) -> Unit) {
+        val dialogView = layoutInflater.inflate(R.layout.alert_dialog, null)
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setView(dialogView)
+            .setCancelable(true)
+            .create()
+
+        val produtoInfo = dialogView.findViewById<TextView>(R.id.txt_produto_info)
+        val btnCancel = dialogView.findViewById<MaterialButton>(R.id.btnCancelDelete)
+        val btnConfirm = dialogView.findViewById<MaterialButton>(R.id.btnConfirmDelete)
+
+        produtoInfo.text = """
+            Nome: ${produto.nome}
+            Unidade: ${produto.quantidade}
+        """.trimIndent()
+
+        btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        btnConfirm.setOnClickListener {
+            btnConfirm.isEnabled = false
+            onConfirmDelete(produto)
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
 //    override fun onCreateContextMenu(
